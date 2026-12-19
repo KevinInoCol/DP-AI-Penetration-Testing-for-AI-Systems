@@ -51,6 +51,10 @@ vectorstore = QdrantVectorStore.from_existing_collection(
     api_key=QDRANT_API_KEY,
     port=_qdrant_port,
     prefer_grpc=False,   # REST; usa True solo si expones gRPC (6334)
+    # langchain-qdrant 1.2 fija qdrant-client < 1.16 y Qdrant Cloud ya va en 1.20:
+    # sin esto avisa "client version ... is incompatible with server version" en
+    # cada arranque. El REST que usamos (buscar) funciona igual.
+    check_compatibility=False,
     # El pipeline de ingesta (rag/pipeline/f_metadata.py → build_payloads) guarda
     # el texto del chunk en el payload bajo la clave "text", NO bajo el default
     # "page_content" de QdrantVectorStore. Sin esto, similarity_search devuelve

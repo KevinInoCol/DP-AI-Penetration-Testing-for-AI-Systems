@@ -113,7 +113,7 @@ def _contexto_fecha_hora() -> str:
 # --------------------------------------------
 # Para usarlo:
 #   1. Ve a Langfuse UI → Prompts → Create Prompt
-#   2. Nombre: "Prompt-del-Agente-para-Whatsapp-v2"   Tipo: text
+#   2. Nombre: "Prompt-del-Agente-Tramites-Girardota"   Tipo: text
 #   3. Pega el contenido del system_prompt del YAML
 #   4. Asigna el label "production"
 #   5. Comenta las 2 líneas de load_system_prompt() de arriba
@@ -121,10 +121,20 @@ def _contexto_fecha_hora() -> str:
 #
 # Ventaja: puedes cambiar el prompt desde la UI sin tocar código ni reiniciar el servidor
 # Desventaja: el prompt sale del repo y no puedes editarlo con vibe coding en Cursor
+#
+# Respaldo: si Langfuse no responde o el prompt no existe en ese proyecto
+# (404 "Prompt not found ... label 'production'"), se usa el YAML local para que
+# el agente arranque igual.
 # ============================================
-lf_prompt = langfuse_client.get_prompt("Prompt-del-Agente-Tramites-Girardota")
-system_prompt = lf_prompt.compile()   # sin variables; si tuvieras usa compile(var=valor)
-print(f"📝 Prompt cargado desde Langfuse: versión {lf_prompt.version}")
+LANGFUSE_PROMPT_NAME = "Prompt-del-Agente-Tramites-Girardota"
+try:
+    lf_prompt = langfuse_client.get_prompt(LANGFUSE_PROMPT_NAME)
+    system_prompt = lf_prompt.compile()   # sin variables; si tuvieras usa compile(var=valor)
+    print(f"📝 Prompt cargado desde Langfuse: '{LANGFUSE_PROMPT_NAME}' versión {lf_prompt.version}")
+except Exception as e:  # noqa: BLE001
+    system_prompt = load_system_prompt()
+    print(f"⚠️  No se pudo leer '{LANGFUSE_PROMPT_NAME}' de Langfuse ({type(e).__name__}). "
+          "Usando prompt/system_prompt.yaml")
 
 # ============================================
 # 5. CREAR TABLA DE HISTORIAL (chat_history/)

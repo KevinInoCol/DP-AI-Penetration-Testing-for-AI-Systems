@@ -40,4 +40,5 @@ def _qdrant_client() -> QdrantClient:
         api_key=os.getenv("QDRANT_API_KEY"),
         port=port,
         prefer_grpc=False,  # REST; usa True solo si expones gRPC (6334)
+        check_compatibility=False,  # cliente 1.15 (fijado por langchain-qdrant) vs servidor 1.20
     )
