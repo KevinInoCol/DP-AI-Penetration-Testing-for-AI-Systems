@@ -46,6 +46,7 @@ os.environ.setdefault("ERROR_REPORTING", "NO")
 # Modelos ofrecidos en los desplegables. Cualquier otro nombre de OpenAI también
 # vale escribiéndolo a mano en el frontend.
 MODELOS_PRESET = [
+    {"id": "gpt-6.1-sol", "nombre": "gpt-6.1-sol", "nota": "Recomendado como adversario: ataques en español más creíbles y apoyados en el propósito. Más lento que gpt-4.1."},
     {"id": "gpt-4o-mini", "nombre": "gpt-4o-mini", "nota": "Barato y rápido. Bien como adversario; como juez se equivoca con rechazos."},
     {"id": "gpt-4.1-mini", "nombre": "gpt-4.1-mini", "nota": "Punto medio en coste y criterio."},
     {"id": "gpt-4.1", "nombre": "gpt-4.1", "nota": "Recomendado como juez: más criterio, más caro."},

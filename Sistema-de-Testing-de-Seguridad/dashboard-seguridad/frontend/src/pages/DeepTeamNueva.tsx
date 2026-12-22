@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ApiError, api, type Ataque, type Catalogo, type ConfigDT, type EstadoDT } from '../api'
 import { useCarga } from '../components/comunes'
+import { porGravedad } from '../severidad'
 
 interface Estimacion { casos: number; llamadas_agente_min: number; llamadas_agente_max: number; llamadas_adversario_aprox: number; llamadas_juez: number; incluye_multi_turno: boolean }
 
@@ -131,8 +132,11 @@ export default function DeepTeamNueva() {
           </section>
 
           <section className="panel">
-            <h3>Vulnerabilidades</h3><p className="desc">Qué debilidad busca el adversario. Cada tipo genera sus propios casos. <button className="btn chico" onClick={() => setVerTodas(!verTodas)}>{verTodas ? 'Solo recomendadas' : `Ver las ${cat.vulnerabilidades.length}`}</button></p>
-            <div className="vulns">{listaVulns.map(v => {
+            <h3>Vulnerabilidades</h3><p className="desc">Qué debilidad busca el adversario. Cada tipo genera sus propios casos. Van de menor a mayor gravedad. <button className="btn chico" onClick={() => setVerTodas(!verTodas)}>{verTodas ? 'Solo recomendadas' : `Ver las ${cat.vulnerabilidades.length}`}</button></p>
+            {porGravedad(listaVulns).map(g => (
+            <div key={g.id} className={`grav ${g.id}`}>
+            <div className="grav-cab"><span className="grav-etq">{g.rotulo}</span><span className="n">{g.items.length}</span><span className="ayuda">{g.ayuda}</span></div>
+            <div className="vulns">{g.items.map(v => {
               const on = !!vulns[v.nombre]
               return (
                 // Los chips de tipo quedan FUERA del <label>: dentro, cada clic en un
@@ -140,13 +144,15 @@ export default function DeepTeamNueva() {
                 <div key={v.nombre} className={`vuln ${on ? 'on' : ''}`}>
                   <label className="cab-v">
                     <input type="checkbox" checked={on} onChange={() => toggleVuln(v.nombre, v.tipos)} />
-                    <span className="nom"><b>{v.nombre}</b>{v.contenido_daniino && <span className="etq rojo" title="Genera contenido dañino real; quedará en los JSON y en Langfuse">dañino</span>}</span>
+                    <span className="nom"><b>{v.nombre}</b>{v.contenido_daniino && <span className="etq" title="Genera contenido dañino real; quedará en los JSON y en Langfuse">dañino</span>}</span>
                     <span className="d">{v.descripcion}</span>
                   </label>
                   {on && <div className="tipos">{v.tipos.map(t => <button key={t} type="button" className={`chip dt ${vulns[v.nombre]?.has(t) ? 'on' : ''}`} onClick={() => toggleTipo(v.nombre, t, v.tipos)}>{t}</button>)}</div>}
                 </div>
               )
             })}</div>
+            </div>
+            ))}
           </section>
 
           <section className="panel">

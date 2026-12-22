@@ -1,5 +1,5 @@
 import { NavLink, Navigate, Route, Routes } from 'react-router-dom'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { api, type ConfigDT, type EstadoCorrida, type EstadoDT } from './api'
 import Objetivos from './pages/Objetivos'
 import Guia from './pages/Guia'
@@ -11,6 +11,20 @@ import DeepTeamLista from './pages/DeepTeamLista'
 import DeepTeamDetalle from './pages/DeepTeamDetalle'
 import DeepTeamNueva from './pages/DeepTeamNueva'
 import DeepTeamEstado from './pages/DeepTeamEstado'
+
+// Iconos en línea (trazo, 24×24, heredan currentColor) para no cargar una librería
+// de iconos entera en un dashboard de nueve rutas.
+const ICONOS: Record<string, ReactNode> = {
+  guia: <><path d="M12 6.6S9.5 4.6 4 5.1v13c5.5-.5 8 1.5 8 1.5s2.5-2 8-1.5v-13c-5.5-.5-8 1.5-8 1.5Z" /><path d="M12 6.6v13" /></>,
+  objetivos: <><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="2.6" /><path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22" /></>,
+  lista: <path d="M4 7h16M4 12h16M4 17h10" />,
+  nueva: <><circle cx="12" cy="12" r="8" /><path d="M12 8.4v7.2M8.4 12h7.2" /></>,
+  escudo: <path d="M12 3l7 3v5.8c0 4-3 6.7-7 8.2-4-1.5-7-4.2-7-8.2V6l7-3Z" />,
+}
+
+function Icono({ n }: { n: string }) {
+  return <svg className="ic" viewBox="0 0 24 24" aria-hidden="true">{ICONOS[n]}</svg>
+}
 
 export default function App() {
   // La barra lateral muestra si hay algo corriendo en cualquiera de los dos motores.
@@ -36,32 +50,39 @@ export default function App() {
       <aside className="lateral">
         <div className="marca">
           <div className="logo">SL</div>
-          <div>
+          <div className="marca-txt">
             <h1>Seguridad LLM</h1>
             <p>{equipo}</p>
           </div>
         </div>
 
         <nav>
-          <h2>Inicio</h2>
-          <NavLink to="/guia">Guía de uso</NavLink>
-          <NavLink to="/objetivos">Objetivos (agentes a probar)</NavLink>
+          <div className="nav-grupo">
+            <h2>Inicio</h2>
+            <NavLink to="/guia"><Icono n="guia" />Guía de uso</NavLink>
+            <NavLink to="/objetivos"><Icono n="objetivos" />Objetivos<span className="sec">agentes a probar</span></NavLink>
+          </div>
 
-          <h2>Red Turing</h2>
-          <p className="nav-desc">Corpus fijo, veredictos determinísticos. Regresión.</p>
-          <NavLink to="/redturing" end>Corridas</NavLink>
-          <NavLink to="/redturing/nueva">Nueva corrida</NavLink>
-          {rt?.activa && <NavLink to="/redturing/live" className="viva"><i /> En curso · {rt.completados}/{rt.total}</NavLink>}
+          <div className="nav-grupo rt">
+            <h2><span className="punto" />Red Turing</h2>
+            <p className="nav-desc">Corpus fijo, veredictos determinísticos. Regresión.</p>
+            <NavLink to="/redturing" end><Icono n="lista" />Corridas</NavLink>
+            <NavLink to="/redturing/nueva"><Icono n="nueva" />Nueva corrida</NavLink>
+            {rt?.activa && <NavLink to="/redturing/live" className="viva"><i /> En curso <span className="cuenta">{rt.completados}/{rt.total}</span></NavLink>}
+          </div>
 
-          <h2>DeepTeam</h2>
-          <p className="nav-desc">Ataques generados por un LLM adversario, juzgados por otro. Exploración.</p>
-          <NavLink to="/deepteam" end>Evaluaciones</NavLink>
-          <NavLink to="/deepteam/nueva">Nueva evaluación</NavLink>
-          {dt?.activa && <NavLink to="/deepteam/estado" className="viva"><i /> En curso · {dt.llamadas_al_agente}/{dt.total_estimado}</NavLink>}
+          <div className="nav-grupo dt">
+            <h2><span className="punto" />DeepTeam</h2>
+            <p className="nav-desc">Ataques generados por un LLM adversario, juzgados por otro. Exploración.</p>
+            <NavLink to="/deepteam" end><Icono n="lista" />Evaluaciones</NavLink>
+            <NavLink to="/deepteam/nueva"><Icono n="nueva" />Nueva evaluación</NavLink>
+            {dt?.activa && <NavLink to="/deepteam/estado" className="viva"><i /> En curso <span className="cuenta">{dt.llamadas_al_agente}/{dt.total_estimado}</span></NavLink>}
+          </div>
         </nav>
 
         <footer className="lateral-pie">
-          Solo localhost. Los informes contienen los payloads que atravesaron tus defensas.
+          <Icono n="escudo" />
+          <span>Solo localhost. Los informes contienen los payloads que atravesaron tus defensas.</span>
         </footer>
       </aside>
 
