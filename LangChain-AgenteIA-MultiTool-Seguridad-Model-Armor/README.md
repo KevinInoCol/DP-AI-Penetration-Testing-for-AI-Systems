@@ -3,7 +3,7 @@
 > **Variante Model Armor.** Esta carpeta es una copia de `LangChain-AgenteIA-MultiTool-Seguridad`
 > donde la seguridad la pone solo **Model Armor (Google Cloud)**: `guardrails/model_armor_guardrail.py`
 > revisa el mensaje del usuario (`sanitize_user_prompt`) y la respuesta del agente
-> (`sanitize_model_response`) con la plantilla `datapath-guardrail`. Se quitaron las 8 capas del
+> (`sanitize_model_response`) con la plantilla `Datapath-Inmobiliaria-Alpha-State` (región `us-east1`). Se quitaron las 8 capas del
 > InputGuardrail y el PIIMiddleware, así que las secciones de abajo sobre esas capas, Groq y Presidio
 > describen la versión original.
 >

@@ -32,8 +32,8 @@ load_dotenv(find_dotenv())
 # CONFIGURACIÓN (.env)
 # ============================================================
 MODEL_ARMOR_PROJECT = os.getenv("MODEL_ARMOR_PROJECT", "")
-MODEL_ARMOR_LOCATION = os.getenv("MODEL_ARMOR_LOCATION", "us-central1")
-MODEL_ARMOR_TEMPLATE = os.getenv("MODEL_ARMOR_TEMPLATE", "datapath-guardrail")
+MODEL_ARMOR_LOCATION = os.getenv("MODEL_ARMOR_LOCATION", "us-east1")
+MODEL_ARMOR_TEMPLATE = os.getenv("MODEL_ARMOR_TEMPLATE", "Datapath-Inmobiliaria-Alpha-State")
 
 # La región de la plantilla define el endpoint (no se puede cambiar después)
 MODEL_ARMOR_ENDPOINT = f"modelarmor.{MODEL_ARMOR_LOCATION}.rep.googleapis.com"
